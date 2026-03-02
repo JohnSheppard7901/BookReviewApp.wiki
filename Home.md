@@ -36,7 +36,10 @@ The application allows users to manage books, genres, and reviews, combining bac
 
 ### Frontend - MVC Views & Razor Syntax:
 
-1. [HTML Forms in Razor Views](HTML-Forms-in-Razor-Views)  
+1. [Razor Views Basics](Razor-Views-Basics)  
+    Introduction to Razor syntax, model binding in views, layout pages, and rendering dynamic server-side content using `.cshtml` files.
+
+2. [HTML Forms in Razor Views](HTML-Forms-in-Razor-Views)  
    Build forms for creating and editing entities using Razor syntax and model binding.
 
 10. [Selenium (UI Test Automation Tool)](Selenium-(UI-Test-Automation-Tool))  
