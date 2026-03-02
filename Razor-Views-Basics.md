@@ -162,7 +162,6 @@ Common Tag Helpers:
 - `asp-action` — the name of the action method in the Controller
 - `asp-route-id` — appends an ID to the route, e.g. `/Users/Edit/some-guid`
 
-The `~/` prefix in paths like `~/js/site.js` is also handled by ASP.NET Core — it automatically resolves to the `wwwroot` folder, regardless of where the app is hosted.
 
 ---
 
@@ -175,6 +174,9 @@ Scripts that are only needed for one specific View should not be added to `_Layo
     <script src="~/js/usersManagement.js"></script>
 }
 ```
+
+The `~/` prefix in paths like `~/js/site.js` is also handled by ASP.NET Core — it automatically resolves to the `wwwroot` folder, regardless of where the app is hosted.
+
 
 In `_Layout.cshtml`, there is a placeholder that tells Razor where to insert this:
 
