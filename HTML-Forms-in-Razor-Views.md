@@ -104,18 +104,70 @@ Each form is completely independent — submitting one does not affect the other
 ---
 
 
-# Forms inside table rows
+# Forms outside of table rows
 
-Placing a `<form>` tag directly inside a `<tr>` is technically invalid HTML. Browsers will automatically move the form element out of the table while keeping its child elements in place. In practice this often still works, but the cleaner solution is to place the `<form>` outside the table and reference it from inputs and buttons using the `form` attribute:
+Placing a `<form>` tag directly inside a `<tr>` is technically invalid HTML. Browsers will automatically move the form element out of the table while keeping its child elements in place. In practice this often still works, but it can lead to unexpected behavior and is considered bad practice.
+
+The clean solution is to place all `<form>` tags **outside the table** and link inputs and buttons back to them using the `form` attribute.
+
+---
+
+### Step 1 — Place the forms outside the table
+
+After the closing `</table>` tag, add one empty form per row using a `foreach` loop. Each form gets a unique `id` based on the user's ID:
 
 ```html
-@* Outside the table *@
-<form id="edit-form-@user.Id" asp-action="UpdateUser" asp-route-id="@user.Id" method="post"></form>
+@foreach (var user in Model)
+{
+    <form id="edit-form-@user.Id"
+          asp-action="UpdateUser"
+          asp-route-id="@user.Id"
+          method="post"></form>
 
-@* Inside the table row *@
-<input type="text" name="Username" form="edit-form-@user.Id" />
-<button type="submit" form="edit-form-@user.Id">Save</button>
+    <form id="delete-form-@user.Id"
+          asp-action="DeleteConfirmed"
+          asp-route-id="@user.Id"
+          method="post"></form>
+}
 ```
 
-The `form` attribute on an input or button links it to a form anywhere in the document by matching the form's `id`.
+The forms are empty — they only define where the data should be sent. The actual inputs and buttons stay inside the table.
 
+---
+
+### Step 2 — Link inputs and buttons to their form
+
+Inside the table row, add `form="edit-form-@user.Id"` to every input and the submit button. This tells the browser which form they belong to, even though they are not physically inside it:
+
+```html
+<tr id="row-edit-@user.Id">
+    <th scope="row">@index</th>
+    <td>
+        <input type="text" name="Username" value="@user.Username"
+            form="edit-form-@user.Id" />
+    </td>
+    <td>
+        <input type="email" name="Email" value="@user.Email"
+            form="edit-form-@user.Id" />
+    </td>
+    <td class="text-center">
+        <button type="submit" form="edit-form-@user.Id">
+            Save
+        </button>
+    </td>
+</tr>
+```
+
+For the delete button, the same principle applies — no inputs needed, just the `form` attribute on the button:
+
+```html
+<button type="submit" form="delete-form-@user.Id">
+    Delete
+</button>
+```
+
+---
+
+### Why does this work?
+
+The `form` attribute accepts the `id` of any form on the page. When the user clicks a submit button, the browser looks up the form with that `id` and submits it — including all inputs that reference the same form `id`. This way inputs and buttons can sit anywhere in the HTML and still be part of a specific form.
